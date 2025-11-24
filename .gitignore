@@ -1,0 +1,34 @@
+# === DEPENDENCIAS ===
+node_modules/
+.pnp/
+.pnp.js
+
+# === COMPILADOS / BUILDS ===
+build/
+dist/
+
+# === COVERAGE ===
+coverage/
+
+# === ENTORNOS SENSIBLES ===
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# === LOGS ===
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# === SISTEMA / EDITOR ===
+.DS_Store
+.vscode/
+.idea/
+
+# === ARCHIVOS VARIOS ===
+*.pid
+*.seed
+*.pid.lock
