@@ -145,6 +145,21 @@ create table repartidores (
     created_at timestamp default now()
 );
 
+------------------------------------------------------------
+-- 🔹 Tabla donde se registran los movimientos financieros
+------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS public.movimientos_wallet (
+    id BIGSERIAL PRIMARY KEY,
+    usuario_id UUID NOT NULL REFERENCES public.usuarios(id),
+    monto_entrada NUMERIC(12,2) DEFAULT 0,
+    monto_salida NUMERIC(12,2) DEFAULT 0,
+    saldo_final NUMERIC(12,2) NOT NULL,
+    descripcion TEXT,
+    tipo_movimiento TEXT CHECK (tipo_movimiento IN ('pedido', 'mandado', 'ajuste')),
+    referencia_id BIGINT, -- id del pedido o mandado
+    creado_en TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
 
 ------------------------------------------------------------
 -- FIN DEL ARCHIVO 01
